@@ -807,7 +807,7 @@ button:disabled {
 
 .prompt-content {
   min-height: 392px;
-  max-height: 620px;
+  max-height: clamp(360px, calc(100vh - 360px), 760px);
   overflow: auto;
   padding: 18px 18px 22px;
   scrollbar-color: var(--ink) transparent;
