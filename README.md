@@ -9,7 +9,6 @@
   <p>
     <a href="https://image-to-prompt-2z7.pages.dev/"><img src="https://img.shields.io/badge/live-image--to--prompt.pages.dev-d94a22?style=flat-square" alt="Live site" /></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--or--later-d94a22?style=flat-square" alt="GPL-3.0-or-later license" /></a>
-    <a href="https://github.com/lab1207/image-to-prompt/actions/workflows/ci.yml"><img src="https://github.com/lab1207/image-to-prompt/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status" /></a>
     <a href="https://github.com/lab1207/image-to-prompt/stargazers"><img src="https://img.shields.io/github/stars/lab1207/image-to-prompt?style=flat-square&color=d94a22" alt="GitHub stars" /></a>
   </p>
 
