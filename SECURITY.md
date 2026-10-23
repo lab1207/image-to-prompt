@@ -2,7 +2,7 @@
 
 ## The short version
 
-Image to Prompt is local by default. The optional AI toggle sends a compressed JPEG copy to this app's Pages Function, which calls Cloudflare Workers AI. The app does not store images.
+Image to Prompt is local. Every image read happens in the browser canvas. There is no upload endpoint, no server-side image processing, no account, and no third-party AI call. The app does not store images.
 
 ## Supported versions
 
@@ -16,25 +16,25 @@ Use GitHub's private vulnerability reporting:
 
 1. Go to the repository's **Security** tab.
 2. Choose **Report a vulnerability**.
-3. Include a description, reproduction steps, affected files or endpoints, and the impact you believe is possible.
+3. Include a description, reproduction steps, affected files, and the impact you believe is possible.
 
 You can also open the form directly at <https://github.com/lab1207/image-to-prompt/security/advisories/new>.
 
-Please redact tokens, cookies, file IDs, and personal data from logs or screenshots. A minimal reproduction with synthetic data is more useful than a live secret.
+Please redact tokens, cookies, file contents, and personal data from logs or screenshots. A minimal reproduction with a synthetic image is more useful than a live secret.
 
 This is a small project maintained on a best-effort basis. I aim to acknowledge a report within seven days and will coordinate disclosure after a fix is available.
 
 ## Scope
 
 - image handling and output encoding in the browser
-- multipart validation, size limits, and error handling in `/api/analyze`
-- accidental disclosure of an image outside the opt-in AI path
+- accidental disclosure of a local image or generated prompt
 - dependency or build issues with a security impact
+- misleading privacy claims in the interface or documentation
 
 ## Out of scope
 
-- the visual accuracy or quality of the generated prompt or scaffold
-- Workers AI model behavior, availability, or billing
+- the visual accuracy or quality of the generated prompt
+- the behavior of third-party design tools or image models where a prompt is pasted
 - reports that require attaching a private or client image
 
 ## Safe testing

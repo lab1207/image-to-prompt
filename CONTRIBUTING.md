@@ -7,7 +7,7 @@ Thanks for taking the time to improve Image to Prompt.
 - Bug fixes and small, focused improvements
 - Accessibility, responsive-layout, and keyboard fixes
 - Documentation corrections or clearer setup notes
-- Privacy or security hardening that keeps the existing behavior honest
+- Privacy or security hardening that keeps the local-only promise
 
 Open an issue before a large feature or a redesign so the shape can be discussed first.
 
@@ -15,9 +15,10 @@ Open an issue before a large feature or a redesign so the shape can be discussed
 
 ```bash
 npm ci
+npm run dev
 ```
 
-The default local analysis needs no backend. For the optional AI path, run `npm run build` and then `npx wrangler pages dev dist`. Use synthetic images, never private client work.
+The app is a static Vite build. It needs no backend, Functions, keys, or bindings.
 
 ## Checks
 
@@ -26,11 +27,14 @@ npm ci
 npm run build
 ```
 
+`npm run build` type-checks the app and writes the production build to `dist/`.
+
 ## Before a pull request
 
 - Keep the public surfaces under the neutral `lab1207` identity and free of personal data.
 - Do not commit tokens, private keys, `.dev.vars`, `.env` files, real user files, or screenshots that contain any of those.
-- Do not add fake data, fake AI output, or a fixture that is presented as a live result.
+- Do not add fake data or a fixture that is presented as a live result.
+- Do not add an image upload endpoint or a third-party vision service without discussing the privacy trade-off first.
 - Match the existing TypeScript, CSS, and naming patterns; keep changes as small as the problem allows.
 - Update the README if behavior, setup, or a limitation changes.
 

@@ -1,48 +1,69 @@
 <div align="center">
-  <img src="assets/icon.svg" width="68" height="68" alt="Image to Prompt mark" />
+  <img src="https://image-to-prompt-2z7.pages.dev/readme/icon.png" width="68" height="68" alt="Image to Prompt mark" />
   <h1>Image to Prompt</h1>
-  <p><em>A visual direction, extracted.</em></p>
-  <p><strong>Read an image's palette, composition, light, and temperature, then turn that read into a practical prompt and a starter scaffold.</strong><br />
-  Local analysis by default. An optional Cloudflare Workers AI vision pass adds a plain-language description.<br />
-  No account, no stock prompt library, no claim of pixel-perfect recreation.</p>
+  <p><em>Turn a reference into a prompt.</em></p>
+  <p><strong>Read an image's palette, light, and composition, then turn that read into a practical prompt for a page, app screen, brand, or image model.</strong><br />
+  Local analysis in the browser. No upload, no account, no backend, no third-party AI.<br />
+  No generated code and no claim of pixel-perfect recreation.</p>
 
   <p>
-    <a href="https://image-to-prompt-2z7.pages.dev/"><img src="https://img.shields.io/badge/live-image--to--prompt.pages.dev-d94a22?style=flat-square" alt="Live site" /></a>
+    <a href="https://image-to-prompt-2z7.pages.dev/"><img src="https://img.shields.io/badge/live-image--to--prompt--2z7.pages.dev-d94a22?style=flat-square" alt="Live site" /></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--or--later-d94a22?style=flat-square" alt="GPL-3.0-or-later license" /></a>
-    <a href="https://github.com/lab1207/image-to-prompt/stargazers"><img src="https://img.shields.io/github/stars/lab1207/image-to-prompt?style=flat-square&color=d94a22" alt="GitHub stars" /></a>
   </p>
 
-  <p><sub>If this gets you from reference to first draft faster, a star helps.</sub></p>
+  <p><sub>If it saves you a blank page, pass it on.</sub></p>
 </div>
 
 <br />
 
-<img src="assets/preview-desktop.webp" alt="Image to Prompt desktop interface with a loaded reference image, palette, and generated prompt" />
+<img src="https://image-to-prompt-2z7.pages.dev/readme/preview-desktop.webp" alt="Image to Prompt desktop interface with a loaded reference image, palette readout, and a live design prompt" />
 
 <p align="center">
-  <img src="assets/preview-mobile.webp" width="310" alt="Image to Prompt mobile interface" />
+  <img src="https://image-to-prompt-2z7.pages.dev/readme/preview-mobile.webp" width="310" alt="Image to Prompt mobile interface" />
 </p>
 
-<p align="center"><sub>A loaded reference with a local palette read and a generated Elementor prompt. The optional AI pass is off.</sub></p>
+<p align="center"><sub>A loaded reference with a local palette read and a live landing-page prompt. The optional brief names the subject.</sub></p>
 
 ## The idea
 
-A reference image is useful because it already contains decisions: a palette, a crop, a light, a mood. Most “image to prompt” tools skip those decisions and produce a paragraph of generic adjectives.
+A reference image already contains decisions: a palette, a crop, a light, a mood. Most “image to prompt” tools skip those decisions and produce a paragraph of generic adjectives. Others turn the image into a screenshot-to-code demo, which is a different and much less reliable promise.
 
-Image to Prompt starts with measurable things. It samples the image in a canvas, extracts dominant colors, estimates exposure and contrast, reads the aspect ratio, and labels the temperature and light. Those facts become the backbone of the prompt. The optional AI pass adds a prose description when you want one.
+Image to Prompt starts with measurable things. It samples the image in a canvas, extracts a color palette, estimates exposure and contrast, reads the aspect ratio, and labels the temperature and light. Those facts become the backbone of a structured prompt.
 
-The output is a direction, not a promise. Generated code is a starter scaffold to edit, not a screenshot-to-React compiler.
+The output is a direction, not a promise. It is written for a design tool, a designer, or an image model. It is not HTML, React, or a reproduction of the reference.
 
 ## What it does
 
 - **Drop or choose an image.** Accepts common image types up to 20 MB in the browser.
-- **Local read:** dominant palette with hex values and share, dimensions, aspect ratio, orientation, luminance, contrast, temperature, and light key.
-- **Prompt builder:** chooses a target and a tone, then writes a structured prompt from the measured read.
-- **Targets:** Elementor HTML widget, Gutenberg custom HTML block, raw HTML section, or a React component with CSS.
+- **Measure the image:** sampled palette with hex values, dimensions, aspect ratio, orientation, luminance, contrast, temperature, and light key.
+- **Write a prompt:** combines the measured visual DNA with a use case and a tone.
+- **Use cases:** landing page, app screen, brand direction, or AI image prompt.
 - **Tones:** editorial, minimal, cinematic, or playful.
-- **Output tabs:** prompt and scaffold; copy the active tab or save it as a text file.
-- **Optional AI description:** an opt-in toggle sends a compressed copy to Cloudflare Workers AI and adds a LLaVA description to the prompt.
-- **Graceful fallback:** if the AI endpoint is unavailable, the local analysis remains usable and the interface says so.
+- **Optional brief:** name the subject or goal. Without it, the prompt stays purely visual.
+- **Live output:** the prompt updates as you change the use case, tone, or brief. There is no separate generate step.
+- **Copy or save:** copy the whole prompt, or save it as a plain text file.
+- **Copy colors:** click any swatch to copy its hex value.
+- **No code tab:** image analysis and prompt writing only.
+
+## How to use it
+
+1. Drop a reference image.
+2. Choose what you are making.
+3. Pick a tone.
+4. Add a brief if you want the prompt to name a subject or goal.
+5. Copy the prompt into your design tool, image model, or handoff document.
+
+The prompt is deliberately structured as a brief: **Brief**, **Visual DNA**, **Direction**, **Requirements**, and **Deliverable**. Edit it before you use it. The measured data is a starting point, not an art director.
+
+## What it does not do
+
+- It does not upload, store, or send the image anywhere.
+- It does not identify objects, people, or scenes. If that matters, write it in the brief.
+- It does not generate HTML, React, or CSS.
+- It does not recreate the reference pixel for pixel.
+- It does not call Cloudflare Workers AI, OpenAI, or any other vision service.
+
+The trade-off is deliberate: a vision model would add subject detail, but it would also require an upload path, a key, and a promise about someone else's data. This tool stays local and asks you to name the subject instead.
 
 ## Run it locally
 
@@ -51,77 +72,56 @@ npm install
 npm run dev
 ```
 
-The Vite server gives you the full local analysis and prompt builder. The local page does not need a backend.
-
-For the optional AI endpoint, build and run the Pages Functions:
+This is a static Vite app. No Functions, secrets, or bindings are required.
 
 ```bash
 npm run build
-npx wrangler pages dev dist
 ```
 
-Open the local Wrangler URL and turn on the vision toggle.
-
-## The AI path
-
-`functions/api/analyze.ts` is a Cloudflare Pages Function with an `AI` binding:
-
-```toml
-[ai]
-binding = "AI"
-```
-
-It accepts a multipart `image` field and asks Workers AI to describe the image with:
-
-```text
-@cf/llava-hf/llava-1.5-7b-hf
-```
-
-The browser prepares a JPEG before upload: longest side capped at 1024 px, quality 0.86. The Function accepts images up to 8 MB and rejects non-images. The original file is never sent, and neither the page nor the Function stores the image.
-
-The AI is optional because the local read is already useful and because model behavior, availability, and billing are outside this app's control. If you do not want any image to leave the browser, leave the toggle off.
+The production output is written to `dist/`.
 
 ## Deploy
+
+The production build is a static `dist/` folder. It works on Cloudflare Pages, Vercel, or any static host. This repository includes a Cloudflare Pages configuration:
 
 ```bash
 npm run build
 npx wrangler pages deploy dist --project-name image-to-prompt
 ```
 
-The repository's `wrangler.toml` enables the `AI` binding and points Pages at `./dist`. Workers AI usage is subject to Cloudflare's plan limits and pricing.
+The `wrangler.toml` sets `pages_build_output_dir = "./dist"`. There are no environment variables, no Functions, and no AI bindings.
 
 ## How it works
 
-- `src/lib/image.ts` loads the image, samples a 128 px canvas, reduces colors into a palette, and derives the measured stats. It also builds the prompt and scaffold text.
-- `src/App.tsx` keeps the image, readout, tone, target, and output state. The prompt and code are generated from the same stats so they stay consistent.
-- `functions/api/analyze.ts` validates the multipart image and calls the Workers AI binding.
-- `src/lib/image.ts` keeps the target instructions; the scaffold is intentionally a starting point, not a full page builder.
+- `src/lib/image.ts` loads the image, samples a 128 px canvas, reduces colors into a palette, derives the measured stats, assigns palette roles, and builds the prompt sections.
+- `src/App.tsx` keeps the image, readout, use case, tone, brief, and prompt state. The prompt is derived from the same stats and updates live.
+- `src/styles.css` holds the interface and the editorial prompt layout.
+- The palette roles are recommendations: a ground, ink, and accent selected from the sampled palette for the chosen tone. The sampled colors stay visible in the readout and the prompt.
 
 ## Privacy
 
-- Local mode processes the image entirely in the browser canvas.
-- AI mode sends a compressed JPEG copy to this app's own Pages Function and then to Cloudflare Workers AI.
+- Every image read happens in the browser canvas.
 - No accounts, analytics, image database, or server-side gallery.
-- The original image is not stored by the app.
-- The only third-party browser request in the default build is Google Fonts.
+- The original image is never uploaded.
+- The only third-party browser requests are for Google Fonts. If they are blocked, the local fallback fonts are used.
 
-Do not use the AI toggle with private images unless you are comfortable with Cloudflare processing that compressed copy.
+The image stays in the tab. Copying the prompt is the only way it leaves.
 
 ## Limits
 
 - Palette extraction is a sampled approximation, not a color-managed profile.
-- Exposure, contrast, and temperature labels are heuristics; they are there to guide a prompt, not to grade an image.
-- The AI can be wrong, vague, or unavailable. The local read stays available when it fails.
-- The generated HTML/React is a starter scaffold. It does not reproduce the reference pixel for pixel and it does not include your assets.
-- Very large images are downscaled for analysis and AI; fine detail can be lost.
+- Exposure, contrast, and temperature labels are heuristics. They are there to guide a prompt, not to grade an image.
+- The tool reads visual qualities, not subjects. Add a brief for the subject or goal.
+- Prompts are starting points. Model behavior and design judgment are outside this app's control.
+- Very large images are downscaled for analysis; fine detail can be lost.
 
 ## Tech
 
 - React 19 + Vite 7
 - TypeScript
 - Canvas image analysis, custom CSS
-- Cloudflare Pages Functions
-- Cloudflare Workers AI (`@cf/llava-hf/llava-1.5-7b-hf`) as an opt-in path
+- Static Cloudflare Pages build
+- No backend, Functions, keys, or AI bindings
 
 ## Contributing
 
